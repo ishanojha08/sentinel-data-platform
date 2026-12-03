@@ -1,0 +1,38 @@
+name: Python correctness and security checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11','3.12','3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Compile and static audit
+        run: |
+          python -m compileall -q src tests scripts
+          python scripts/static_audit.py
+      - name: Unit, API, integration-reference tests
+        run: python -m pytest -q
+      - name: Demonstrate pipeline and financial invariants
+        run: python -m sentinel_platform demo
+      - name: Local benchmark and evidence gate
+        run: |
+          python scripts/verify_local.py
+          python scripts/assess_resume_claims.py --strict-local
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinel-local-${{ matrix.python }}
+          path: artifacts/local_verification.json
+          if-no-files-found: ignore

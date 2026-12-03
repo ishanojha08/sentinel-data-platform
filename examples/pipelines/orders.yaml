@@ -1,0 +1,19 @@
+name: orders-etl
+team: alpha
+source_dataset: raw.orders
+output_dataset: curated.orders
+schedule_interval_minutes: 60
+max_attempts: 3
+retry_base_seconds: 2
+description: Normalize orders and quarantine incorrect records for review
+contract:
+  columns:
+    - {name: order_id, dtype: integer}
+    - {name: customer_id, dtype: string}
+    - {name: amount, dtype: decimal, minimum: 0}
+    - {name: order_date, dtype: date}
+  unique_keys: [order_id]
+  normalize_lowercase: [customer_id]
+  min_valid_rows: 1
+  max_invalid_ratio: 0.5
+  amount_column: amount

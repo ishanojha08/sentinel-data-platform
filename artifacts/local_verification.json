@@ -1,0 +1,48 @@
+{
+  "benchmark": {
+    "all_runs_succeeded": true,
+    "attempts": 100,
+    "execution_seconds": 2.59,
+    "lineage_events": 200,
+    "rows_per_run": 1000,
+    "rows_per_second": 38615.35,
+    "rows_processed": 100000,
+    "runs": 100,
+    "runs_per_second": 38.62,
+    "submission_seconds": 0.255,
+    "workload": "local SQLite + CSV; NOT Kubernetes or Airflow throughput"
+  },
+  "checks": {
+    "benchmark": {
+      "command": "/opt/pyvenv/bin/python -m sentinel_platform benchmark --runs 100 --rows 1000",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"workload\": \"local SQLite + CSV; NOT Kubernetes or Airflow throughput\",\n  \"runs\": 100,\n  \"rows_per_run\": 1000,\n  \"rows_processed\": 100000,\n  \"submission_seconds\": 0.255,\n  \"execution_seconds\": 2.59,\n  \"runs_per_second\": 38.62,\n  \"rows_per_second\": 38615.35,\n  \"attempts\": 100,\n  \"lineage_events\": 200,\n  \"all_runs_succeeded\": true\n}\n"
+    },
+    "demo": {
+      "command": "/opt/pyvenv/bin/python -m sentinel_platform demo",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"pipeline\": \"alpha.orders-etl\",\n  \"submitted_run\": \"8d811c32-a7cd-4d22-90b5-3a2536cee94a\",\n  \"accepted_rows\": 2,\n  \"quarantined_rows\": 1,\n  \"accepted_amount\": \"37.75\",\n  \"events\": [\n    \"QUEUED\",\n    \"RUNNING\",\n    \"SUCCEEDED\"\n  ]\n}\n"
+    },
+    "fault_injection": {
+      "command": "/opt/pyvenv/bin/python scripts/fault_injection.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"scenario\": \"abandoned worker lease, reclaimed and finished\", \"attempts\": [\"LOST_LEASE\", \"SUCCEEDED\"], \"cash_total\": \"31.33\", \"same_run_id\": true}\n"
+    },
+    "tests": {
+      "command": "/opt/pyvenv/bin/python -m pytest -q --disable-warnings",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "........................................................................ [ 68%]\n.................................                                        [100%]\n105 passed in 2.23s\n"
+    }
+  },
+  "cpu_count": 5,
+  "generated_at_utc": "2026-11-29T18:11:14.475399+00:00",
+  "passed": true,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "test_count": 105,
+  "verification_scope": "local FastAPI/SQLite/CSV engine; NOT Docker, Kubernetes, external Airflow or Terraform"
+}

@@ -1,0 +1,98 @@
+# Single-pod demo: sidecars share an RWO volume. Not horizontally scalable.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sentinel-state
+  namespace: sentinel
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinel
+  namespace: sentinel
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: sentinel
+  template:
+    metadata:
+      labels:
+        app: sentinel
+    spec:
+      securityContext:
+        fsGroup: 10001
+        runAsNonRoot: true
+      containers:
+        - name: api
+          image: sentinel-data-platform:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          envFrom:
+            - secretRef: {name: sentinel-config}
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+        - name: worker
+          image: sentinel-data-platform:local
+          imagePullPolicy: IfNotPresent
+          command: ["sentinel","worker","--poll-seconds","1"]
+          envFrom:
+            - secretRef: {name: sentinel-config}
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+        - name: scheduler
+          image: sentinel-data-platform:local
+          imagePullPolicy: IfNotPresent
+          command: ["sentinel","scheduler","--poll-seconds","5"]
+          envFrom:
+            - secretRef: {name: sentinel-config}
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: "500m", memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: sentinel-state}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinel-api
+  namespace: sentinel
+spec:
+  selector:
+    app: sentinel
+  ports:
+    - port: 8000
+      targetPort: 8000
+      name: http
+  type: ClusterIP

@@ -1,0 +1,355 @@
+{
+  "project": "Sentinel Self-Service Data Platform & Reliability Control Plane",
+  "version": "0.2.0",
+  "created_utc": "2026-11-29T18:11:51.364882+00:00",
+  "source_file_count": 68,
+  "local_tests_passed": 105,
+  "locally_benchmarked_runs": 200,
+  "locally_benchmarked_rows": 200000,
+  "docker_verified": false,
+  "kubernetes_verified": false,
+  "airflow_verified": false,
+  "aws_verified": false,
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "c9ac8335e57ba61aef071cd78f7328fee7f33d109c679e13dae8bf3d0475cee0",
+      "bytes": 585
+    },
+    {
+      "path": ".github/workflows/docker-integration.yaml",
+      "sha256": "2a562054bfed0b43263c722eb6c0ed9da8129d9e0d065bb46f7a0f430b6b79fb",
+      "bytes": 906
+    },
+    {
+      "path": ".github/workflows/python-ci.yaml",
+      "sha256": "8ba3e400ae809d6d5959f78bd114c26ba84606a42fad0a52af8b4ead09358e87",
+      "bytes": 1181
+    },
+    {
+      "path": ".github/workflows/terraform-validate.yaml",
+      "sha256": "b01ef15479348c835686431e9e6decc388e3ef057820bc0a4df5d7d807f4be04",
+      "bytes": 403
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "b503ad49014bc417828625043e113e0b1e09f870e9970065b83f238bb7e5dea7",
+      "bytes": 331
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "2b5549d859518177f542d153a1eeb270c790eb0e0623cb0e1872d55e730a5add",
+      "bytes": 254
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "9e6857c50a9d57da9894841eeb706a7820b156480e5bd28098ed8240412025d0",
+      "bytes": 482
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "bfe286ef5adbffe41ea1c6b2505a6dc5603cbf9e62c6f4c72165c64fe36afc10",
+      "bytes": 597
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "396c68cade8f5635c2f3aab4e19d699e53f6c3bccbb3f0d703f9d6bdbfe1ed94",
+      "bytes": 1092
+    },
+    {
+      "path": "Makefile",
+      "sha256": "6a64f36668d4f705de7036b07fcfa2c7028956cc1cdaaedb23a8f071ff4c4c14",
+      "bytes": 748
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "45a010f3a6a719407f77d0b6483d5782036e11832840e2cb54f9d3a9677ec3a5",
+      "bytes": 2964
+    },
+    {
+      "path": "README.md",
+      "sha256": "0eda141d77c5732b9e3ca5dc5afd2d6edb01c31718c25bcb01d4711c2708582a",
+      "bytes": 14504
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "a818d0a035cf540c5e88a2a019c59b9050a036e8049782a18391aa43b8232e9a",
+      "bytes": 1550
+    },
+    {
+      "path": "artifacts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "artifacts/local_stress_200_runs.json",
+      "sha256": "9950693d8e2304ed99afe87a4c71cb9ec56dfce25b9027f2c3a1f00daa59b9c3",
+      "bytes": 337
+    },
+    {
+      "path": "artifacts/local_verification.json",
+      "sha256": "20f1116cfb6bf89504d43f615e5af6d42a075afc9578738f00f4a54c3c80c518",
+      "bytes": 2403
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "a8158e4ae91799fd70dd1f7678f428cbe41f03c469ce5704a1ddcccb43bcf5fa",
+      "bytes": 1833
+    },
+    {
+      "path": "dashboards/provisioning/dashboards/provider.yaml",
+      "sha256": "e8f531bc348bc854a60773a6e6c55aa63cee58a5758eb0aa8095470e7b266941",
+      "bytes": 212
+    },
+    {
+      "path": "dashboards/provisioning/dashboards/sentinel.json",
+      "sha256": "c63afe50e298668aa33600515c83488cd3685d3bccbc8e0c7418a08f1046a5ea",
+      "bytes": 1485
+    },
+    {
+      "path": "dashboards/provisioning/datasources/prometheus.yaml",
+      "sha256": "19d98cca02290926efd3e8b622d97213f3c19ed9b561898225d8e149ff48d9d6",
+      "bytes": 159
+    },
+    {
+      "path": "deploy/airflow/sentinel_pipeline.py",
+      "sha256": "d018448e8bfcc0fb55cd5885ce9021ffe7ae8b91319f3dc8650253644689a4f4",
+      "bytes": 1722
+    },
+    {
+      "path": "deploy/docker/prometheus.yml",
+      "sha256": "82229a879871a8769578263dd1e634e506022a803c76a1dbe97dc4199c9ff909",
+      "bytes": 159
+    },
+    {
+      "path": "deploy/kubernetes/README.md",
+      "sha256": "10ca8ab38ef60d411a4565e9cdc13e09d37b97d114ba02f7afa060e1f8900dd0",
+      "bytes": 1220
+    },
+    {
+      "path": "deploy/kubernetes/sentinel.yaml",
+      "sha256": "a1bc80098a637ff7477b27821e9f45b30fd91105b4ee3cde95881567aa304e6d",
+      "bytes": 2763
+    },
+    {
+      "path": "deploy/terraform/README.md",
+      "sha256": "fdf0158d5749f0883c4f0d0cd2726753dbf171b8eebd1de2a17a2ef50d0a8434",
+      "bytes": 837
+    },
+    {
+      "path": "deploy/terraform/main.tf",
+      "sha256": "b1cc8b809e167291ba2a4e75ef75c2c089edeabce66342d1d8e36f88dc056853",
+      "bytes": 1583
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "557d747d521af41f790d18e9fa31dea1aa7f39f9fde366acbf06307d02cd1228",
+      "bytes": 5545
+    },
+    {
+      "path": "docs/BENCHMARKS.md",
+      "sha256": "fdd8218710c5ccb426b0853849e97cc19ecb6e5f0edd2071158dcb5363902832",
+      "bytes": 2195
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "979e8965646e46a1e0134ab839505477dcecc30f2063e86ff6ec72610ad10874",
+      "bytes": 2926
+    },
+    {
+      "path": "docs/GITHUB_PUBLISH.md",
+      "sha256": "e32a42a9101f10c3427caa9e00f9dcd5e36c61f8e1d5e375fc147687539290e6",
+      "bytes": 1381
+    },
+    {
+      "path": "docs/INTERVIEW_GUIDE.md",
+      "sha256": "1c4c13fc8ca3390a952c5b606b588c261f37cfdbd2407aad13b03d99d2521961",
+      "bytes": 3665
+    },
+    {
+      "path": "docs/LOCAL_VERIFICATION.md",
+      "sha256": "b8d5e67d195ec1bc69d4bebb074cdbe5340e8779a5a0a54c7f70f79ae72e808b",
+      "bytes": 1574
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "sha256": "2e9bc37d5fbc22e57578c341368705b59a39800072ac248fcfd8cfadc9f48cb5",
+      "bytes": 3553
+    },
+    {
+      "path": "docs/TEST_PLAN.md",
+      "sha256": "81f1781cc4c713894dcfab9fb5fe18342808016ee7d97297d00966bc0a106e56",
+      "bytes": 2236
+    },
+    {
+      "path": "examples/data/alpha/orders.csv",
+      "sha256": "c6dd5f29722c15854602f4dea7fcd241b7269dcb13800d08531f54a5c628288a",
+      "bytes": 149
+    },
+    {
+      "path": "examples/pipelines/orders-strict.yaml",
+      "sha256": "9b2d2a212cb0da3a4fcc32bf1d777f214c13a42452cfa9169f412e470440cd47",
+      "bytes": 395
+    },
+    {
+      "path": "examples/pipelines/orders.yaml",
+      "sha256": "a5738ce0b8a7407c9b228a1c89c2ebfffa58a3a18d3e4b468f9720df8fe27ca3",
+      "bytes": 549
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "b608f229c648480ad764aee17cf646ee2c4749b85d8962758235e3d3466dbdae",
+      "bytes": 1185
+    },
+    {
+      "path": "scripts/assess_resume_claims.py",
+      "sha256": "7f807079b196c99afffff36dc66e6f59c0dc69344948cd1925bf3d39dac7bb62",
+      "bytes": 1664
+    },
+    {
+      "path": "scripts/docker_smoke.sh",
+      "sha256": "1e4152db5030ecc6e9f976f372eb9a6ca2b49cfaf870996a64403c9cdd4debf3",
+      "bytes": 1755
+    },
+    {
+      "path": "scripts/fault_injection.py",
+      "sha256": "c79ca019a154e717750ebdf5d8bdf3703f73ef3f6268cb4522d671fc5d6512f1",
+      "bytes": 2348
+    },
+    {
+      "path": "scripts/run_csv_generation.py",
+      "sha256": "e5a303c5e4e059214f17691842ababb8f422718b340b1ec98a0436d50519bde1",
+      "bytes": 948
+    },
+    {
+      "path": "scripts/static_audit.py",
+      "sha256": "282f49adf332b61d3483c042905a5ddf7ab014e806acaa0b8f98cb2926915fb0",
+      "bytes": 763
+    },
+    {
+      "path": "scripts/verify_airflow.py",
+      "sha256": "3b463c9cf24afdf12da7112ff19e910c4c46245c7f7edb1240e7b0d7c64ba77c",
+      "bytes": 1492
+    },
+    {
+      "path": "scripts/verify_kubernetes.sh",
+      "sha256": "bf629ea543617185597828c3ea283f15c53cee7c6d00dd943ba62181a22b6898",
+      "bytes": 1904
+    },
+    {
+      "path": "scripts/verify_local.py",
+      "sha256": "c73e2500716d17ee150d952f5f806b4419370e17c63ca9fa60b0756e916732fa",
+      "bytes": 2028
+    },
+    {
+      "path": "src/sentinel_platform/__init__.py",
+      "sha256": "c9101817408f44348b4c821415b20c49d3e449640321c8d688b8b495fa96f3a5",
+      "bytes": 108
+    },
+    {
+      "path": "src/sentinel_platform/__main__.py",
+      "sha256": "b4d1172626d969f2aedb06d0be48d5724449525c9c0c95270ea21163e54899eb",
+      "bytes": 46
+    },
+    {
+      "path": "src/sentinel_platform/api.py",
+      "sha256": "b4f72302b72876f917add67e158d5003cd2f3f24d63b2cd13cab1e51e76933ea",
+      "bytes": 6604
+    },
+    {
+      "path": "src/sentinel_platform/auth.py",
+      "sha256": "0c715bff6795f63e131a1bef170d512a8aa2728159082da56fc392395ccc85f8",
+      "bytes": 777
+    },
+    {
+      "path": "src/sentinel_platform/cli.py",
+      "sha256": "4fb99492274da401bea30308865d98d0443094590849c58ee76da5e7e37df5db",
+      "bytes": 8399
+    },
+    {
+      "path": "src/sentinel_platform/lineage.py",
+      "sha256": "941022a6a7d1a17c66681acdb64a620ba7e81b21f62c4731f452bb400b44814c",
+      "bytes": 1133
+    },
+    {
+      "path": "src/sentinel_platform/metrics.py",
+      "sha256": "c4e688583a36e15541481a1a2a4aa992268b79134baeb06a25f97d34b37131cf",
+      "bytes": 674
+    },
+    {
+      "path": "src/sentinel_platform/observability.py",
+      "sha256": "c54573cb77bbbcc2cb9fba62bb6fca6aa851b948ba05ae0235b0d9e879e70dcf",
+      "bytes": 1259
+    },
+    {
+      "path": "src/sentinel_platform/quality.py",
+      "sha256": "25dadfe6b63066ea7505f59bc87d4305e9aa81ec00e9b566a83eb04a9eab8bca",
+      "bytes": 9144
+    },
+    {
+      "path": "src/sentinel_platform/runner.py",
+      "sha256": "e82c781eb76a835e9987f64859dae6282dddd257e5fba03eb9b4ec98fe64c92d",
+      "bytes": 3765
+    },
+    {
+      "path": "src/sentinel_platform/settings.py",
+      "sha256": "1fb0c64b4d22d26ff34d5b804b4f4d39dd5c9e9509b5feb5a84651ad4b806a57",
+      "bytes": 1482
+    },
+    {
+      "path": "src/sentinel_platform/spec.py",
+      "sha256": "3a23a20b46331994cdaf09f9b2931971f7e398faffe3adaf031736a27c5c6a43",
+      "bytes": 4014
+    },
+    {
+      "path": "src/sentinel_platform/static/index.html",
+      "sha256": "61ddb5e1f1a3691f4b9cf9eb14241bfb7f7fa85a8cfb3fdb4d5c51742412c89b",
+      "bytes": 7281
+    },
+    {
+      "path": "src/sentinel_platform/store.py",
+      "sha256": "23abbd3ef0d7087645c6bbd9a6b77d118a8a4997931821e94e36ef861e4ab0c7",
+      "bytes": 19754
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "a56bb8ae410fb845ac13dc0c850324c1e533a54b569da48d267b61064f6a85cd",
+      "bytes": 1629
+    },
+    {
+      "path": "tests/test_api.py",
+      "sha256": "1cc05fdff4d381ae8c46d896da7a231b0233376867d47a85aa18112af8988b17",
+      "bytes": 3594
+    },
+    {
+      "path": "tests/test_dependencies.py",
+      "sha256": "2815acafd9791d5ad0144e3d4d08e0d9568c88b43c4b0f672927d98f07cdb688",
+      "bytes": 5745
+    },
+    {
+      "path": "tests/test_quality.py",
+      "sha256": "a9d62eaf4c1d17adc5c68a089c7fe3ba30ba9cb8af6764bfdbd3c5ef07d44d6a",
+      "bytes": 5125
+    },
+    {
+      "path": "tests/test_recovery_and_concurrency.py",
+      "sha256": "efd97a32652f00e9bbfbd7cb54448cf7fa4619ffb6f8169d93d1de8c2e9f707d",
+      "bytes": 3608
+    },
+    {
+      "path": "tests/test_spec.py",
+      "sha256": "60c71bc5a4fd4ff26cfe093516d931e7a03e8245dda94a47aac22cd6d6e9b978",
+      "bytes": 2310
+    },
+    {
+      "path": "tests/test_store.py",
+      "sha256": "b596863114aa8486bb38acdc3a48df86292444b543b21778f9341c749a9c38c0",
+      "bytes": 7370
+    },
+    {
+      "path": "tests/test_worker.py",
+      "sha256": "814955f82edc521c1d47103bb064e3a23801720f0d2c3b14fd7d458931c29f5a",
+      "bytes": 3627
+    }
+  ]
+}

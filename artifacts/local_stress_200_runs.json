@@ -1,0 +1,13 @@
+{
+  "workload": "local SQLite + CSV; NOT Kubernetes or Airflow throughput",
+  "runs": 200,
+  "rows_per_run": 1000,
+  "rows_processed": 200000,
+  "submission_seconds": 0.48,
+  "execution_seconds": 5.185,
+  "runs_per_second": 38.57,
+  "rows_per_second": 38574.07,
+  "attempts": 200,
+  "lineage_events": 400,
+  "all_runs_succeeded": true
+}

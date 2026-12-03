@@ -1,0 +1,61 @@
+name: sentinel-data-platform
+x-runtime: &runtime
+  build: .
+  image: sentinel-data-platform:local
+  env_file: .env
+  volumes:
+    - sentinel-state:/data
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=64m
+services:
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=2)"]
+      interval: 10s
+      retries: 10
+      timeout: 3s
+  worker:
+    <<: *runtime
+    command: ["sentinel", "worker", "--poll-seconds", "1"]
+    depends_on:
+      api: {condition: service_healthy}
+  scheduler:
+    <<: *runtime
+    command: ["sentinel", "scheduler", "--poll-seconds", "5"]
+    depends_on:
+      api: {condition: service_healthy}
+  lineage-publisher:
+    <<: *runtime
+    command: ["sentinel", "publish-lineage", "--poll-seconds", "10"]
+    depends_on:
+      api: {condition: service_healthy}
+  prometheus:
+    image: prom/prometheus:v3.6.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./deploy/docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=7d"]
+    read_only: true
+    tmpfs: [/tmp]
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: "admin"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-change-me-local-only}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-state:/var/lib/grafana
+      - ./dashboards/provisioning:/etc/grafana/provisioning:ro
+    depends_on: [prometheus]
+volumes:
+  sentinel-state:
+  grafana-state:

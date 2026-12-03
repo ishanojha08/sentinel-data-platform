@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sentinel / Data Platform</title><style>
+:root{color-scheme:dark;--bg:#090d15;--panel:#121b28;--line:#273244;--text:#eaf1fb;--muted:#8ea1bb;--accent:#62d2c5;--warn:#ffc777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#183348 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}
+header,main{max-width:1200px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;letter-spacing:.07em;font-weight:750}.brand span{color:var(--accent)}
+small,.muted{color:var(--muted)}input,button{font:inherit;padding:10px 12px;border-radius:9px;border:1px solid var(--line);color:var(--text);background:#1c293b}
+button{cursor:pointer;background:var(--accent);color:#05191b;font-weight:650;border:0}button.secondary{color:var(--text);background:#223248}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}h1{font-size:36px;letter-spacing:-.04em;margin:20px 0 2px}h2{font-size:19px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.card,section{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}.value{font-size:30px;font-weight:720;letter-spacing:-.03em}
+section{margin-top:14px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase}
+.tag{padding:3px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px}.ok{color:var(--accent)}.bad{color:var(--warn)}.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.toolbar>div{flex:1;min-width:200px}
+footer{padding:20px 0;color:var(--muted);font-size:12px}.hidden{display:none}@media(max-width:600px){h1{font-size:27px}header{display:block}}
+</style></head><body><header><div class="brand">SENTINEL<span> / PLATFORM</span></div><small>Local demonstration · API keys never stored in the browser</small></header>
+<main><h1>Data operations control plane</h1><p class="muted">Monitor registered pipelines, execution states, and quality outcomes. Bring your own local development key.</p>
+<div class="toolbar"><div><label>Team API key (memory only)</label><input id="key" type="password" autocomplete="off" placeholder="Paste local development API key" style="width:100%"/></div><div><button id="refresh">Refresh workspace</button></div><div><button id="clear" class="secondary">Clear key</button></div></div>
+<p id="notice" role="status" class="muted">Enter your key to load a team's data.</p>
+<div class="grid"><div class="card"><div class="muted">Pipelines</div><div class="value" id="pipelines">—</div></div><div class="card"><div class="muted">Succeeded runs</div><div class="value ok" id="successful">—</div></div><div class="card"><div class="muted">Queued / Retry</div><div class="value" id="queued">—</div></div><div class="card"><div class="muted">Failed / Contract</div><div class="value bad" id="failed">—</div></div></div>
+<section><h2>Pipeline registry</h2><table><thead><tr><th>ID</th><th>Version</th><th>Source</th><th>Output</th><th>Action</th></tr></thead><tbody id="pipelineBody"></tbody></table></section>
+<section><h2>Execution history</h2><table><thead><tr><th>Run ID</th><th>Pipeline</th><th>Status</th><th>Attempt</th><th>Records accepted</th></tr></thead><tbody id="runBody"></tbody></table></section>
+<section><h2>Dataset impact analysis</h2><div class="toolbar"><div><label>Dataset identifier (e.g. raw.orders)</label><input id="dataset" placeholder="raw.orders" style="width:100%"/></div><button id="impact">Find downstream datasets</button></div><p id="impactResult" class="muted">Register a pipeline to see its dependency edges.</p></section>
+<section><h2>Run event history</h2><p class="muted">Click a run below to inspect its state transitions and attempt history.</p><pre id="runDetails" style="white-space:pre-wrap;overflow:auto;color:var(--muted)">Select a run in the table.</pre></section>
+<footer>Sentinel is a single-node reliability-focused reference platform. The browser contains no embedded credentials; deploy behind authentication and TLS outside localhost.</footer></main>
+<script>
+const $=id=>document.getElementById(id);let key='';
+const clear=el=>{while(el.firstChild)el.removeChild(el.firstChild)};
+function cell(row,value){let td=document.createElement('td');td.textContent=String(value??'—');row.appendChild(td);return td}
+async function req(path,opts={}){const r=await fetch(path,{...opts,headers:{'X-API-Key':key,'Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw Error(`${r.status} ${await r.text()}`);return r.json()}
+async function refresh(){key=$('key').value;$('notice').textContent='Loading…';try{
+const [p,r,s]=await Promise.all([req('/v1/pipelines'),req('/v1/runs?limit=100'),req('/v1/stats')]);
+$('pipelines').textContent=p.length;$('successful').textContent=s.SUCCEEDED||0;$('queued').textContent=(s.QUEUED||0)+(s.RETRY_WAIT||0);$('failed').textContent=(s.FAILED||0)+(s.QUALITY_FAILED||0);
+clear($('pipelineBody'));for(const x of p){const tr=document.createElement('tr');cell(tr,x.id);cell(tr,x.version);cell(tr,x.spec.source_dataset);cell(tr,x.spec.output_dataset);
+let t=document.createElement('td'),b=document.createElement('button');b.textContent='Run';b.addEventListener('click',async()=>{try{await req('/v1/pipelines/'+encodeURIComponent(x.id)+'/runs',{method:'POST',body:JSON.stringify({idempotency_key:'ui-'+crypto.randomUUID()})});await refresh()}catch(e){$('notice').textContent=e.message}});t.appendChild(b);tr.appendChild(t);$('pipelineBody').appendChild(tr)}
+clear($('runBody'));for(const x of r){const tr=document.createElement('tr');cell(tr,x.id.slice(0,12));cell(tr,x.pipeline_id);cell(tr,x.status);cell(tr,x.attempt+'/'+x.max_attempts);cell(tr,x.result?.accepted_rows??'—');tr.style.cursor='pointer';tr.title='View events';tr.addEventListener('click',async()=>{try{let events=await req('/v1/runs/'+encodeURIComponent(x.id)+'/events');$('runDetails').textContent=JSON.stringify(events,null,2)}catch(e){$('runDetails').textContent=e.message}});$('runBody').appendChild(tr)}
+$('notice').textContent='Loaded '+p.length+' pipelines and '+r.length+' recent runs.'
+}catch(e){$('notice').textContent='Could not load workspace: '+e.message}}
+$('impact').addEventListener('click',async()=>{key=$('key').value;const dataset=$('dataset').value.trim();if(!dataset)return;try{const data=await req('/v1/lineage/downstream/'+encodeURIComponent(dataset));$('impactResult').textContent=data.downstream.length?data.downstream.join(' • '):'No downstream datasets registered'}catch(e){$('impactResult').textContent=e.message}});$('refresh').addEventListener('click',refresh);$('clear').addEventListener('click',()=>{key='';$('key').value='';$('notice').textContent='Key cleared';for(const id of ['pipelines','successful','queued','failed'])$(id).textContent='—';clear($('pipelineBody'));clear($('runBody'))});
+</script></body></html>

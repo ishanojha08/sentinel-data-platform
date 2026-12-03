@@ -1,0 +1,15 @@
+name: orders-strict
+team: alpha
+source_dataset: raw.orders
+output_dataset: curated.orders_clean
+max_attempts: 2
+retry_base_seconds: 1
+contract:
+  columns:
+    - {name: order_id, dtype: integer}
+    - {name: customer_id, dtype: string}
+    - {name: amount, dtype: decimal, minimum: 0}
+    - {name: order_date, dtype: date}
+  unique_keys: [order_id]
+  max_invalid_ratio: 0
+  amount_column: amount
